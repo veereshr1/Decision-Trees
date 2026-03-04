@@ -1,0 +1,46 @@
+# Import libraries
+import pandas as pd
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn import tree
+import matplotlib.pyplot as plt
+
+# Load dataset (Iris dataset)
+data = load_iris()
+X = data.data
+y = data.target
+
+# Split dataset into training and testing
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42
+)
+
+# Create Decision Tree model
+model = DecisionTreeClassifier(
+    criterion="gini",      # You can also use "entropy"
+    max_depth=3,           # Control tree depth (prevents overfitting)
+    random_state=42
+)
+
+# Train the model
+model.fit(X_train, y_train)
+
+# Make predictions
+y_pred = model.predict(X_test)
+
+# Evaluate model
+accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy)
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+
+# Visualize the Decision Tree
+plt.figure(figsize=(10,6))
+tree.plot_tree(model,
+               feature_names=data.feature_names,
+               class_names=data.target_names,
+               filled=True)
+plt.show()
